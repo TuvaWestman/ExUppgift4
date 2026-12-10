@@ -4,10 +4,22 @@
  */
 package se.ltu.schemahantering.service;
 
-/**
- *
- * @author asjul
- */
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+@Service
 public class TimeEditService {
-    
+
+    private final RestTemplate restTemplate;
+
+    public TimeEditService() {
+        this.restTemplate = new RestTemplate();
+    }
+
+    public String getSchedule() {
+
+        String url = "TimeEdit url ska vara här";
+
+        return restTemplate.getForObject(url, String.class);
+    }
 }
