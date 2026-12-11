@@ -4,7 +4,7 @@
  */
 package se.ltu.schemahantering.service;
 
-package se.ltu.scheduleintegration.service;
+
 
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
