@@ -1,15 +1,136 @@
+
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Schemahantering</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Schemahantering</h1>
+            <p>Integration mellan TimeEdit och Canvas</p>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="panel">
+
+            <h2>Hämta schema</h2>
+
+            <p class="section-description">
+                Välj kurser och tidsperiod för att visa schemahändelser.
+            </p>
+
+            <div class="filters">
+
+                <!-- Kursval -->
+
+                <div class="form-group">
+
+                    <label>Kurser</label>
+
+                    <details class="course-dropdown">
+
+                        <summary id="dropdownTitle">
+                            Välj kurser
+                        </summary>
+
+                        <div class="dropdown-content">
+
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="selectAll">
+                                Välj alla kurser
+                            </label>
+
+                            <hr>
+
+                            <div id="courseList">
+                                Hämtar kurser...
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+                <!-- Tidsperiod -->
+
+                <div class="form-group">
+
+                    <label for="period">Tidsperiod</label>
+
+                    <select id="period">
+
+                        <option value="1">Denna vecka</option>
+                        <option value="2">Kommande 2 veckor</option>
+                        <option value="4">Kommande 4 veckor</option>
+                        <option value="all">Alla händelser</option>
+
+                    </select>
+
+                </div>
+
+                <button id="showSchedule">
+                    Visa schema
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Schemahändelser -->
+
+<section id="scheduleSection" class="panel" hidden>
+
+    <h2>Schemahändelser</h2>
+
+    <p class="section-description">
+        Granska och komplettera informationen innan
+        schemahändelserna överförs till Canvas.
+    </p>
+
+    <p id="eventCount"></p>
+
+    <label class="checkbox-row">
+        <input type="checkbox" id="selectAllEvents">
+        Markera alla schemahändelser
+    </label>
+
+    <div id="scheduleList"></div>
+
+    <div class="transfer-section">
+
+        <p id="selectedCount">
+            0 händelser markerade
+        </p>
+
+        <button id="transferButton" disabled>
+            Överför till Canvas
+        </button>
+
+    </div>
+
+    <p id="transferStatus" role="status"></p>
+
+</section>
+
+    </main>
+
+    <footer>
+        <p>Schemahantering | Luleå tekniska universitet</p>
+    </footer>
+
+</body>
+
 </html>

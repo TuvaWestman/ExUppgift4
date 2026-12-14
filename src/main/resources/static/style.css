@@ -1,1 +1,302 @@
 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #263238;
+}
+
+
+/* Header */
+
+header {
+    background-color: #163449;
+    color: white;
+    padding: 30px 24px;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+header p {
+    margin: 0;
+    color: #d5e1e8;
+}
+
+
+/* Main */
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.panel {
+    background-color: white;
+    border: 1px solid #dce3e8;
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+    margin: 0 0 10px;
+}
+
+.section-description {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+
+/* Filtersektion */
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group > label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+select,
+summary {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    min-height: 44px;
+    color: #263238;
+}
+
+
+/* Dropdown för kursval */
+
+.course-dropdown {
+    position: relative;
+}
+
+summary {
+    cursor: pointer;
+}
+
+.dropdown-content {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    min-width: 260px;
+    z-index: 10;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checkbox-row:hover {
+    background-color: #f1f5f9;
+}
+
+input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: #163449;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+}
+
+
+/* Knappar */
+
+button {
+    background-color: #163449;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px 22px;
+    min-height: 44px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #285873;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+    outline: 3px solid #6ba5c7;
+    outline-offset: 3px;
+}
+
+
+/* Schemahändelser */
+
+#eventCount {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.event-card {
+    border: 1px solid #dce3e8;
+    border-left: 4px solid #163449;
+    border-radius: 6px;
+    background-color: #ffffff;
+    padding: 20px;
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+}
+
+.course-code {
+    color: #285873;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.event-card h3 {
+    margin: 10px 0 15px;
+}
+
+.event-card p {
+    margin: 8px 0;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* Mobilanpassning */
+
+@media (max-width: 700px) {
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .dropdown-content {
+        min-width: 0;
+    }
+
+}
+
+/* Redigering av schemahändelser */
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.event-input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #263238;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    resize: vertical;
+}
+
+.event-input:focus {
+    outline: 2px solid #6ba5c7;
+    background-color: white;
+    border-color: #285873;
+}
+
+
+/* Överföring till Canvas */
+
+.transfer-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid #dce3e8;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+#selectedCount {
+    font-weight: bold;
+    font-size: 14px;
+    color: #475569;
+}
+
+#transferStatus {
+    color: #475569;
+    font-size: 14px;
+}
