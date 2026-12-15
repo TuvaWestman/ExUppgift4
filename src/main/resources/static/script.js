@@ -541,19 +541,95 @@ function updateSelectedCount() {
 
 // Förbered markerade händelser för Canvas
 
-function transferSelectedEvents() {
+
+async function transferSelectedEvents() {
 
     const selectedEvents = currentEvents.filter(
         event => event.selected
     );
 
-    console.log("Händelser redo för Canvas:", selectedEvents);
+    if (selectedEvents.length === 0) {
+        return;
+    }
 
-    document.getElementById("transferStatus").textContent =
-        selectedEvents.length +
-        " händelser förberedda. Canvas-integrationen är ännu inte aktiverad.";
+    // Fråga efter Canvas-användarens ID
+    const userId = prompt(
+        "Ange ditt eget Canvas-användar-ID:"
+    );
 
+    if (!userId || !/^\d+$/.test(userId.trim())) {
+        alert("Ogiltigt användar-ID.");
+        return;
+    }
+
+    // Fråga efter API-token
+    const accessToken = prompt(
+        "Ange din Canvas-token. Dela den inte med någon:"
+    );
+
+    if (!accessToken || !accessToken.trim()) {
+        return;
+    }
+
+    const confirmed = confirm(
+        "Du kommer att skapa " + selectedEvents.length +
+        " händelse(r) i din PERSONLIGA Canvas-kalender. Fortsätta?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const button = document.getElementById("transferButton");
+    const status = document.getElementById("transferStatus");
+
+    button.disabled = true;
+    status.textContent = "Skickar händelser till Canvas...";
+
+    try {
+
+        const response = await fetch("/api/schedule/canvas", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                canvasUrl: "https://canvas.ltu.se",
+                accessToken: accessToken.trim(),
+                contextCode: "user_" + userId.trim(),
+                events: selectedEvents.map(event => ({
+                    title: event.title,
+                    startAt: event.startAt,
+                    endAt: event.endAt,
+                    description: event.description || "",
+                    location: event.location || ""
+                }))
+            })
+        });
+
+        const result = await response.text();
+
+        if (!response.ok) {
+            throw new Error(result || "Canvas-överföringen misslyckades.");
+        }
+
+        status.textContent = result;
+
+    } catch (error) {
+
+        status.textContent =
+            "Överföringen misslyckades: " + error.message;
+
+        console.error(error);
+
+    } finally {
+
+        button.disabled = false;
+        updateSelectedCount();
+
+    }
 }
+
 
 
 
