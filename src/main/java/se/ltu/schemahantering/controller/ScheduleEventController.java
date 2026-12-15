@@ -1,7 +1,5 @@
 package se.ltu.schemahantering.controller;
 
-
-
 import org.springframework.web.bind.annotation.*;
 import se.ltu.schemahantering.model.ScheduleEvent;
 import se.ltu.schemahantering.service.ScheduleService;
@@ -28,11 +26,13 @@ public class ScheduleEventController {
             scheduleService.transferEventToCanvas(
                     event,
                     request.getCanvasUrl(),
-                    request.getAccessToken()
+                    request.getAccessToken(),
+                    request.getContextCode()
             );
         }
 
-        return events.size() + " schemahändelser har skickats till Canvas.";
+        return events.size() +
+                " schemahändelser har skickats till Canvas.";
     }
 
     public static class TransferRequest {
@@ -40,6 +40,7 @@ public class ScheduleEventController {
         private List<ScheduleEvent> events;
         private String canvasUrl;
         private String accessToken;
+        private String contextCode;
 
         public List<ScheduleEvent> getEvents() {
             return events;
@@ -63,6 +64,14 @@ public class ScheduleEventController {
 
         public void setAccessToken(String accessToken) {
             this.accessToken = accessToken;
+        }
+
+        public String getContextCode() {
+            return contextCode;
+        }
+
+        public void setContextCode(String contextCode) {
+            this.contextCode = contextCode;
         }
     }
 }

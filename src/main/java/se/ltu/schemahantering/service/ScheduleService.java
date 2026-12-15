@@ -1,4 +1,3 @@
-
 package se.ltu.schemahantering.service;
 
 import org.springframework.stereotype.Service;
@@ -36,11 +35,13 @@ public class ScheduleService {
     public String transferEventToCanvas(
             ScheduleEvent event,
             String canvasUrl,
-            String accessToken) {
+            String accessToken,
+            String contextCode) {
 
         return canvasService.createCalendarEvent(
                 canvasUrl,
                 accessToken,
+                contextCode,
                 event.getTitle(),
                 event.getStartAt(),
                 event.getEndAt(),
