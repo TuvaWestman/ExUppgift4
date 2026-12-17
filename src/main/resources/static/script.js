@@ -607,13 +607,23 @@ async function transferSelectedEvents() {
             })
         });
 
-        const result = await response.text();
-
         if (!response.ok) {
-            throw new Error(result || "Canvas-överföringen misslyckades.");
+            throw new Error("Servern svarade med fel (" + response.status + ").");
         }
 
-        status.textContent = result;
+        const result = await response.json();
+
+        const total = result.successful + result.failed;
+
+        let message = result.successful + " av " + total +
+            " schemahändelser skickades till Canvas.";
+
+        if (result.failed > 0) {
+            message += " " + result.failed + " misslyckades: " +
+                result.errors[0];
+        }
+
+        status.textContent = message;
 
     } catch (error) {
 
