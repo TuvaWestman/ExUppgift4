@@ -3,6 +3,7 @@ let currentEvents = [];
 document.addEventListener("DOMContentLoaded", () => {
 
     loadCourses();
+     loadCanvasAccount();
 
     document.getElementById("selectAll")
         .addEventListener("change", selectAllCourses);
@@ -539,8 +540,7 @@ function updateSelectedCount() {
 }
 
 
-// Förbered markerade händelser för Canvas
-
+// Överför markerade händelser till Canvas
 
 async function transferSelectedEvents() {
 
@@ -552,28 +552,9 @@ async function transferSelectedEvents() {
         return;
     }
 
-    // Fråga efter Canvas-användarens ID
-    const userId = prompt(
-        "Ange ditt eget Canvas-användar-ID:"
-    );
-
-    if (!userId || !/^\d+$/.test(userId.trim())) {
-        alert("Ogiltigt användar-ID.");
-        return;
-    }
-
-    // Fråga efter API-token
-    const accessToken = prompt(
-        "Ange din Canvas-token. Dela den inte med någon:"
-    );
-
-    if (!accessToken || !accessToken.trim()) {
-        return;
-    }
-
     const confirmed = confirm(
-        "Du kommer att skapa " + selectedEvents.length +
-        " händelse(r) i din PERSONLIGA Canvas-kalender. Fortsätta?"
+        "Överför " + selectedEvents.length +
+        " händelse(r) till din personliga Canvas-kalender?"
     );
 
     if (!confirmed) {
@@ -589,26 +570,35 @@ async function transferSelectedEvents() {
     try {
 
         const response = await fetch("/api/schedule/canvas", {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
-                canvasUrl: "https://canvas.ltu.se",
-                accessToken: accessToken.trim(),
-                contextCode: "user_" + userId.trim(),
+
                 events: selectedEvents.map(event => ({
+
                     title: event.title,
                     startAt: event.startAt,
                     endAt: event.endAt,
                     description: event.description || "",
                     location: event.location || ""
+
                 }))
+
             })
+
         });
 
         if (!response.ok) {
-            throw new Error("Servern svarade med fel (" + response.status + ").");
+
+            throw new Error(
+                "Servern svarade med fel (" + response.status + ")."
+            );
+
         }
 
         const result = await response.json();
@@ -616,11 +606,13 @@ async function transferSelectedEvents() {
         const total = result.successful + result.failed;
 
         let message = result.successful + " av " + total +
-            " schemahändelser skickades till Canvas.";
+            " schemahändelser överfördes till Canvas.";
 
         if (result.failed > 0) {
-            message += " " + result.failed + " misslyckades: " +
-                result.errors[0];
+
+            message += " " + result.failed +
+                " händelser kunde inte överföras.";
+
         }
 
         status.textContent = message;
@@ -634,12 +626,56 @@ async function transferSelectedEvents() {
 
     } finally {
 
-        button.disabled = false;
         updateSelectedCount();
 
     }
 }
 
 
+// Hämtar information om anslutet Canvas-konto
+
+async function loadCanvasAccount() {
+
+    const accountName =
+        document.getElementById("canvasAccountName");
+
+    const status =
+        document.getElementById("canvasConnectionStatus");
+
+    try {
+
+        const response = await fetch(
+            "/api/schedule/canvas/account"
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Kunde inte ansluta till Canvas."
+            );
+
+        }
+
+        const account = await response.json();
+
+        accountName.textContent =
+            account.name + " | Personlig kalender";
+
+        status.textContent = "Ansluten";
+        status.className = "connected";
+
+    } catch (error) {
+
+        accountName.textContent =
+            "Kunde inte ansluta till Canvas.";
+
+        status.textContent = "Ej ansluten";
+        status.className = "disconnected";
+
+        console.error(error);
+
+    }
+}
 
 
+  

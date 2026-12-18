@@ -300,3 +300,42 @@ footer {
     color: #475569;
     font-size: 14px;
 }
+
+/* Canvas-konto */
+
+.canvas-account {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.canvas-account h3 {
+    margin: 0 0 8px;
+}
+
+.canvas-account p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+#canvasConnectionStatus {
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#canvasConnectionStatus.connected {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+#canvasConnectionStatus.disconnected {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
